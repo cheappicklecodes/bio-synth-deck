@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIO-SYNTH MK.IV // Cyber-Analog Molecular Deck</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="phosphor-P31">
+  <div class="chassis">
+    <div class="screw tl"></div>
+    <div class="screw tr"></div>
+    <div class="screw bl"></div>
+    <div class="screw br"></div>
+
+    <!-- TOP HARDWARE HEADER -->
+    <header class="deck-header">
+      <div class="brand">
+        <span class="led active" id="power-led"></span>
+        <div>
+          <h1>BIO-SYNTH <span class="mk">MK.IV</span></h1>
+          <div class="sub">CYBER-ANALOG MOLECULAR EXPLORER &amp; SONIFICATION WORKSTATION // REV 1984.9</div>
+        </div>
+      </div>
+
+      <div class="header-readout">
+        <div class="lcd-pill">
+          <span class="lbl">SPECIMEN</span>
+          <span class="val" id="hdr-specimen">1EMA // GFP</span>
+        </div>
+        <div class="lcd-pill">
+          <span class="lbl">MODE</span>
+          <span class="val" id="hdr-mode">PROTEIN BACKBONE</span>
+        </div>
+        <div class="lcd-pill">
+          <span class="lbl">RESONANCE</span>
+          <span class="val" id="hdr-freq">--- Hz</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE: CRT + LAB BAY -->
+    <main class="deck-main">
+      <!-- LEFT: CRT MONITOR BEZEL -->
+      <section class="crt-bay">
+        <div class="crt-toolbar">
+          <div class="btn-group" id="phosphor-btns">
+            <span class="grp-lbl">CRT PHOSPHOR</span>
+            <button class="hw-btn active" data-phosphor="P31">P31 GRN</button>
+            <button class="hw-btn" data-phosphor="P3">P3 AMB</button>
+            <button class="hw-btn" data-phosphor="CYBER">CYBER CYN</button>
+          </div>
+          <div class="btn-group" id="colormode-btns">
+            <span class="grp-lbl">SHADER</span>
+            <button class="hw-btn active" data-cm="STRUCTURE">STRUCT</button>
+            <button class="hw-btn" data-cm="HYDROPATHY">HYDRO</button>
+            <button class="hw-btn" data-cm="THERMAL">THERMAL</button>
+            <button class="hw-btn" data-cm="PHOSPHOR">MONO</button>
+          </div>
+          <div class="btn-group">
+            <button class="hw-btn active" id="btn-spin">SPIN</button>
+            <button class="hw-btn" id="btn-reset-cam">HOME</button>
+          </div>
+        </div>
+
+        <div class="crt-bezel" id="crt-dropzone">
+          <canvas id="crt-canvas"></canvas>
+          <div class="crt-scanlines"></div>
+          <div class="crt-vignette"></div>
+
+          <!-- HUD OVERLAYS -->
+          <div class="crt-hud top-left" id="hud-title">GREEN FLUORESCENT PROTEIN (1EMA)</div>
+          <div class="crt-hud top-right" id="hud-pick">CLICK NODE TO LOCK // DRAG TO ORBIT</div>
+          <div class="crt-hud bottom-left" id="hud-telemetry">222 RESIDUES | 1.9 Å X-RAY</div>
+          <div class="crt-hud bottom-right" id="hud-drop-hint">DROP .PDB / .CIF FILE HERE</div>
+        </div>
+      </section>
+
+      <!-- RIGHT: MOLECULAR LAB & CREATOR BAY -->
+      <aside class="lab-bay">
+        <nav class="tab-bar">
+          <button class="tab-btn active" data-tab="pdb">PDB ARCHIVE</button>
+          <button class="tab-btn" data-tab="peptide">PEPTIDE FORGE</button>
+          <button class="tab-btn" data-tab="chem">CHEM BUILDER</button>
+        </nav>
+
+        <!-- TAB 1: PDB ARCHIVE -->
+        <div class="tab-pane active" id="tab-pdb">
+          <div class="section-hdr">REAL RCSB PDB SPECIMENS</div>
+          <div class="preset-list" id="pdb-list"></div>
+
+          <div class="section-hdr">FUNCTIONAL HOTSPOTS &amp; SITES</div>
+          <div class="hotspot-list" id="hotspot-list"></div>
+
+          <div class="section-hdr">LOAD LOCAL STRUCTURE FILE</div>
+          <label class="file-upload-btn">
+            <input type="file" id="pdb-file-input" accept=".pdb,.cif,.mmcif" />
+            <span>MOUNT .PDB / .CIF CARTRIDGE</span>
+          </label>
+          <div class="micro-note" id="pdb-desc-box"></div>
+        </div>
+
+        <!-- TAB 2: PEPTIDE FORGE -->
+        <div class="tab-pane" id="tab-peptide">
+          <div class="section-hdr">DE NOVO SEQUENCE COMPILER</div>
+          <textarea id="peptide-input" rows="3" spellcheck="false" placeholder="Enter 1-letter amino acids (e.g. MKELAAKLEQ...)"></textarea>
+
+          <div class="row-controls">
+            <span class="grp-lbl">FOLD TOPOLOGY</span>
+            <div class="btn-group" id="fold-btns">
+              <button class="hw-btn active" data-fold="MIXED">AUTO</button>
+              <button class="hw-btn" data-fold="HELIX">α-HELIX</button>
+              <button class="hw-btn" data-fold="SHEET">β-SHEET</button>
+              <button class="hw-btn" data-fold="COIL">COIL</button>
+            </div>
+          </div>
+
+          <div class="row-controls">
+            <button class="hw-btn accent" id="btn-fold-peptide">SYNTHESIZE 3D FOLD</button>
+            <button class="hw-btn" id="btn-rand-peptide">RANDOMIZE 24AA</button>
+          </div>
+
+          <div class="section-hdr">MOTIF PRESETS</div>
+          <div class="mini-grid" id="peptide-preset-grid"></div>
+
+          <div class="section-hdr">AMINO ACID INJECTOR</div>
+          <div class="aa-pad" id="aa-pad"></div>
+
+          <div class="section-hdr">BIOPHYSICAL TELEMETRY</div>
+          <div class="telemetry-grid" id="peptide-stats"></div>
+        </div>
+
+        <!-- TAB 3: CHEM BUILDER -->
+        <div class="tab-pane" id="tab-chem">
+          <div class="section-hdr">MOLECULAR SCAFFOLDS</div>
+          <div class="mini-grid" id="chem-preset-grid"></div>
+
+          <div class="section-hdr">TARGET ATOM: <span id="chem-target-lbl">#1 (C)</span></div>
+          <div class="micro-note">Click any atom on the CRT (or cycle below), then graft functional groups with live 3D VSEPR relaxation.</div>
+          <div class="row-controls">
+            <button class="hw-btn" id="btn-prev-atom">&lt; PREV ATOM</button>
+            <button class="hw-btn" id="btn-next-atom">NEXT ATOM &gt;</button>
+            <button class="hw-btn danger" id="btn-del-atom">DEL ATOM</button>
+          </div>
+
+          <div class="section-hdr">GRAFT FUNCTIONAL GROUP</div>
+          <div class="graft-grid" id="graft-grid">
+            <button class="hw-btn accent" data-graft="CH3">+ CH₃ (Methyl)</button>
+            <button class="hw-btn accent" data-graft="OH">+ OH (Hydroxyl)</button>
+            <button class="hw-btn accent" data-graft="NH2">+ NH₂ (Amine)</button>
+            <button class="hw-btn accent" data-graft="CO">= O (Carbonyl)</button>
+            <button class="hw-btn accent" data-graft="SH">+ SH (Thiol)</button>
+            <button class="hw-btn accent" data-graft="F">+ F (Fluoro)</button>
+            <button class="hw-btn accent wide" data-graft="PHENYL">+ C₆H₅ (Aromatic Phenyl Ring)</button>
+          </div>
+
+          <div class="section-hdr">CHEMICAL TELEMETRY</div>
+          <div class="telemetry-grid" id="chem-stats"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- BOTTOM DECK: ANALOG SONIFICATION SYNTH -->
+    <footer class="synth-deck">
+      <div class="transport-panel">
+        <div class="panel-title">SONIFIER TRANSPORT</div>
+        <div class="transport-btns">
+          <button class="hw-btn play-btn" id="btn-play">▶ SONIFY</button>
+          <button class="hw-btn" id="btn-stop">■ STOP</button>
+          <button class="hw-btn" id="btn-step">STEP &gt;|</button>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <div class="grp-lbl">OSC WAVE</div>
+            <div class="btn-group" id="osc-btns">
+              <button class="hw-btn active" data-osc="SAW">SAW</button>
+              <button class="hw-btn" data-osc="PULSE">PLS</button>
+              <button class="hw-btn" data-osc="TRI">TRI</button>
+              <button class="hw-btn" data-osc="FM-BIO">FM</button>
+            </div>
+          </div>
+          <div>
+            <div class="grp-lbl">QUANTIZER</div>
+            <div class="btn-group" id="scale-btns">
+              <button class="hw-btn" data-scale="PENTATONIC">PENTA</button>
+              <button class="hw-btn active" data-scale="DORIAN">DORIAN</button>
+              <button class="hw-btn" data-scale="LYDIAN">LYDIAN</button>
+              <button class="hw-btn" data-scale="RAW_MASS">MASS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TACTILE ROTARY KNOBS -->
+      <div class="knobs-panel" id="knobs-panel"></div>
+
+      <!-- LIVE OSCILLOSCOPE + SEQUENCER TELEMETRY -->
+      <div class="scope-panel">
+        <div class="panel-title">ANALOG WAVEFORM MONITOR // STEP READOUT</div>
+        <div class="scope-frame">
+          <canvas id="scope-canvas"></canvas>
+          <div class="scope-readout" id="scope-readout">IDLE // PRESS SONIFY OR SPACE</div>
+        </div>
+        <div class="seq-strip" id="seq-strip"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="data/presets.js"></script>
+  <script src="js/chemistry.js"></script>
+  <script src="js/synth.js"></script>
+  <script src="js/crt3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
