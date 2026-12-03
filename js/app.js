@@ -575,9 +575,26 @@
     requestAnimationFrame(loop);
   }
 
-  // Boot with 1EMA (GFP)
+  // Boot with 1EMA (GFP), or apply optional URL query params (?phosphor=P3&tab=chem&chem=LUCIFERIN)
+  const urlParams = new URLSearchParams(window.location.search);
+  const reqPdb = urlParams.get("pdb");
+  const pdbIdx = reqPdb ? Math.max(0, PDB_PRESETS.findIndex((p) => p.id === reqPdb.toUpperCase())) : 0;
   if (PDB_PRESETS && PDB_PRESETS.length) {
-    selectPdbPreset(PDB_PRESETS[0], pdbListEl.children[0]);
+    selectPdbPreset(PDB_PRESETS[pdbIdx], pdbListEl.children[pdbIdx]);
+  }
+  const reqPhosphor = urlParams.get("phosphor");
+  if (reqPhosphor) {
+    const phBtn = document.querySelector(`#phosphor-btns .hw-btn[data-phosphor="${reqPhosphor.toUpperCase()}"]`);
+    if (phBtn) phBtn.click();
+  }
+  const reqTab = urlParams.get("tab");
+  if (reqTab) {
+    const tabBtn = document.querySelector(`.tab-btn[data-tab="${reqTab.toLowerCase()}"]`);
+    if (tabBtn) tabBtn.click();
+  }
+  const reqChem = urlParams.get("chem");
+  if (reqChem && BioChem.CHEM_PRESETS[reqChem.toUpperCase()]) {
+    loadMolecule(BioChem.cloneMolecule(reqChem.toUpperCase()));
   }
   loop();
 })();

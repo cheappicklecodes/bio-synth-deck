@@ -381,7 +381,7 @@ html, body {
   flex-direction: column;
   gap: 8px;
   overflow-y: auto;
-  max-height: 440px;
+  max-height: 520px;
   padding-right: 2px;
 }
 .tab-pane.active {
